@@ -13,33 +13,31 @@ public final class SceneNavigator {
     private static Stage primaryStage;
 
     private SceneNavigator() {
-        // Utility class: no objects needed
+        // Utility class
     }
 
-    // Store the application's main window
     public static void setStage(Stage stage) {
         primaryStage = stage;
     }
 
-    // Switch to another FXML screen
     public static void switchTo(String fxmlFileName) {
 
         if (primaryStage == null) {
             AlertHelper.showError(
-                    "Application window is not ready."
+                "Application window is not ready."
             );
             return;
         }
 
         String fxmlPath =
-                "/com/artgallery/view/" + fxmlFileName;
+            "/com/artgallery/view/" + fxmlFileName;
 
         URL fxmlURL =
-                SceneNavigator.class.getResource(fxmlPath);
+            SceneNavigator.class.getResource(fxmlPath);
 
         if (fxmlURL == null) {
             AlertHelper.showError(
-                    "Could not find screen: " + fxmlFileName
+                "Could not find screen: " + fxmlFileName
             );
             return;
         }
@@ -51,14 +49,13 @@ public final class SceneNavigator {
 
             Scene scene = new Scene(root);
 
-            // Apply the shared stylesheet
             URL cssURL = SceneNavigator.class.getResource(
-                    "/com/artgallery/css/style.css"
+                "/com/artgallery/css/style.css"
             );
 
             if (cssURL != null) {
                 scene.getStylesheets().add(
-                        cssURL.toExternalForm()
+                    cssURL.toExternalForm()
                 );
             }
 
@@ -68,7 +65,7 @@ public final class SceneNavigator {
         } catch (IOException | RuntimeException e) {
 
             AlertHelper.showError(
-                    "Could not open screen: " + fxmlFileName
+                "Could not open screen: " + fxmlFileName
             );
 
             e.printStackTrace();

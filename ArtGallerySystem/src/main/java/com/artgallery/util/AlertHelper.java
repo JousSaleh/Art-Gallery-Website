@@ -6,7 +6,7 @@ import javafx.scene.control.ButtonType;
 public final class AlertHelper {
 
     private AlertHelper() {
-        // Utility class: no objects needed
+        // Utility class
     }
 
     public static void showError(String message) {
@@ -22,20 +22,24 @@ public final class AlertHelper {
     }
 
     public static boolean confirm(String message) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+
+        Alert alert = new Alert(
+            Alert.AlertType.CONFIRMATION
+        );
 
         alert.setTitle("Confirmation");
         alert.setHeaderText(null);
         alert.setContentText(message);
 
         return alert.showAndWait()
-                .orElse(ButtonType.CANCEL) == ButtonType.OK;
+            .orElse(ButtonType.CANCEL) == ButtonType.OK;
     }
 
     private static void showAlert(
-            Alert.AlertType type,
-            String title,
-            String message) {
+        Alert.AlertType type,
+        String title,
+        String message
+    ) {
 
         Alert alert = new Alert(type);
 

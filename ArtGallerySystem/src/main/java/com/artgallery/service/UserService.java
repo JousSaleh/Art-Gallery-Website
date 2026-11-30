@@ -1,4 +1,3 @@
-
 package com.artgallery.service;
 
 import com.artgallery.model.User;
@@ -56,3 +55,4 @@ public class UserService {
         return users.size();
     }
 }
+

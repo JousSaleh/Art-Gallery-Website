@@ -24,11 +24,9 @@ public class StatisticsController {
     @FXML private ListView<String> mostLikedListView;
     @FXML private ListView<String> topRatedListView;
 
-    // Called automatically when the FXML screen loads
     @FXML
     public void initialize() {
 
-        // Messages displayed when the lists are empty
         mostLikedListView.setPlaceholder(
                 new Label("No likes yet")
         );
@@ -40,13 +38,10 @@ public class StatisticsController {
         refreshStatistics();
     }
 
-    // Calculate statistics and update the screen
     private void refreshStatistics() {
 
-        // Create a new service to load the latest saved data
         StatisticsService statistics = new StatisticsService();
 
-        // Get artwork counts by category
         Map<ArtworkCategory, Long> categoryCounts =
                 statistics.countArtworksPerCategory();
 
@@ -58,7 +53,6 @@ public class StatisticsController {
                 ArtworkCategory.PASTEL, 0L
         );
 
-        // Update the labels
         totalArtworksLabel.setText(
                 "Total artworks: " + statistics.getTotalArtworks()
         );
@@ -79,14 +73,12 @@ public class StatisticsController {
                 "Total comments: " + statistics.getTotalComments()
         );
 
-        // Display the top 5 most-liked artworks
         mostLikedListView.setItems(
                 FXCollections.observableArrayList(
                         statistics.getMostLikedArtworks(5)
                 )
         );
 
-        // Display the top 5 highest-rated artworks
         topRatedListView.setItems(
                 FXCollections.observableArrayList(
                         statistics.getTopRatedArtworks(5)
@@ -94,13 +86,11 @@ public class StatisticsController {
         );
     }
 
-    // Refresh button event
     @FXML
     private void handleRefresh() {
         refreshStatistics();
     }
 
-    // Back button event
     @FXML
     private void handleBack() {
         SceneNavigator.switchTo("GalleryView.fxml");

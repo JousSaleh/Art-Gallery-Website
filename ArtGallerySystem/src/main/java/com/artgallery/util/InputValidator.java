@@ -1,4 +1,3 @@
-
 package com.artgallery.util;
 
 import java.util.function.Predicate;

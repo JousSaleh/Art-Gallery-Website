@@ -18,7 +18,6 @@ public class StatisticsService {
         likeService = new LikeService();
         ratingService = new RatingService();
 
-        // Load the latest saved interactions
         likeService.loadLikes();
         ratingService.loadRatings();
     }
@@ -74,7 +73,6 @@ public class StatisticsService {
 
     // Total number of artworks
     public long getTotalArtworks() {
-
         return ArtworkService.getAllArtworks().size();
     }
 
