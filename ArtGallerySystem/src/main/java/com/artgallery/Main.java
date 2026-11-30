@@ -1,3 +1,5 @@
+<<<<<<< HEAD
+=======
 // =====================================================================
 // File: Main.java
 // Package: com.artgallery
@@ -36,6 +38,7 @@
 // Keep this class short. No business logic here.
 // =====================================================================
 
+>>>>>>> origin/main
 
 package com.artgallery;
 

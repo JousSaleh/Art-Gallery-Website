@@ -1,4 +1,3 @@
-
 package com.artgallery.repository;
 
 import com.artgallery.model.User;
