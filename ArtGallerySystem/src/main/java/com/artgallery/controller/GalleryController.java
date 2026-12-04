@@ -4,7 +4,11 @@ package com.artgallery.controller;
 import com.artgallery.model.Artwork;
 import com.artgallery.model.ArtworkCategory;
 import com.artgallery.service.ArtworkService;
+import com.artgallery.model.User;
+import com.artgallery.util.AlertHelper;
 import com.artgallery.util.ImageHelper;
+import com.artgallery.util.SceneNavigator;
+import com.artgallery.util.UserSession;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -33,17 +37,14 @@ public class GalleryController {
     @FXML private Button statisticsButton;
     @FXML private Button logoutButton;
 
-    // Temporary storage for the selected artwork
-    private static Artwork selectedArtwork;
-
-    public static Artwork getSelectedArtwork() {
-        return selectedArtwork;
-    }
-
     @FXML
     public void initialize() {
 
-        welcomeLabel.setText("Welcome to the Art Gallery");
+        // Show the logged-in user's name
+        User user = UserSession.getCurrentUser();
+        welcomeLabel.setText(user != null
+                ? "Welcome, " + user.getFullName()
+                : "Welcome to the Art Gallery");
 
         sortComboBox.getItems().addAll(
                 ArtworkService.SORT_TITLE_AZ,
@@ -184,45 +185,24 @@ public class GalleryController {
         return card;
     }
 
+    // Mouse event result: remember the artwork and open its details
     private void openDetails(Artwork artwork) {
-
-        selectedArtwork = artwork;
-
-        try {
-
-            javafx.fxml.FXMLLoader loader =
-                    new javafx.fxml.FXMLLoader(
-                            getClass().getResource(
-                                    "/com/artgallery/view/ArtworkDetailsView.fxml"
-                            )
-                    );
-
-            javafx.scene.Parent root = loader.load();
-
-            javafx.scene.Scene scene =
-                    new javafx.scene.Scene(root);
-
-            javafx.stage.Stage stage =
-                    (javafx.stage.Stage) artworkFlowPane
-                            .getScene().getWindow();
-
-            stage.setScene(scene);
-            stage.show();
-
-        } catch (java.io.IOException | RuntimeException e) {
-            e.printStackTrace();
-        }
+        UserSession.setSelectedArtwork(artwork);
+        SceneNavigator.switchTo("ArtworkDetailsView.fxml");
     }
 
     private void openMyActivity() {
-        System.out.println("My Activity clicked");
+        SceneNavigator.switchTo("MyActivityView.fxml");
     }
 
     private void openStatistics() {
-        System.out.println("Statistics clicked");
+        SceneNavigator.switchTo("StatisticsView.fxml");
     }
 
     private void logout() {
-        System.out.println("Logout clicked");
+        if (AlertHelper.confirm("Are you sure you want to log out?")) {
+            UserSession.clear();
+            SceneNavigator.switchTo("WelcomeView.fxml");
+        }
     }
 }
